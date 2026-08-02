@@ -25,7 +25,8 @@ adapter =
     { Pqi.name = "pqi-ffi",
       Pqi.connectdb = \conninfo -> mkConnection <$> Pq.connectdb conninfo,
       Pqi.connectStart = \conninfo -> mkConnection <$> Pq.connectStart conninfo,
-      Pqi.newNullConnection = mkConnection <$> Pq.newNullConnection
+      Pqi.newNullConnection = mkConnection <$> Pq.newNullConnection,
+      Pqi.unescapeBytea = \input -> Pq.unescapeBytea input
     }
 
 -- | Build a 'Pqi.Connection' whose fields close over the given
