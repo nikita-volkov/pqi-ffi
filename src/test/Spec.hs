@@ -4,11 +4,10 @@
 -- and tears the container down again.
 module Main (main) where
 
-import Data.Proxy (Proxy (..))
 import Pqi.Conformance (specs)
-import Pqi.Ffi (Connection)
-import Test.Hspec
+import qualified Pqi.Ffi
 import Prelude
+import Test.Hspec
 
 main :: IO ()
-main = hspec (specs (Proxy @Connection))
+main = hspec (specs Pqi.Ffi.adapter)
