@@ -17,11 +17,11 @@ import Data.Maybe as Exports
 import Data.Ord as Exports
 import Data.Traversable as Exports
 import Data.Word as Exports
-import System.IO as Exports (IO)
-import Text.Show as Exports
 import Prelude as Exports
   ( Enum (..),
     Integral (..),
     Num (..),
     fromIntegral,
   )
+import System.IO as Exports (IO)
+import Text.Show as Exports
