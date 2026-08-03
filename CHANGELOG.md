@@ -1,3 +1,9 @@
+# Upcoming
+
+## Fixes
+
+- Picked up `pqi-conformance` 0.1.0.1, which fixes a build break caused by extensions removed for GHC 8.10 compatibility
+
 # v0.1.0.0
 
 ## Breaking
