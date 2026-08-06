@@ -189,9 +189,9 @@ fromLibPQLoFd (Pq.LoFd fd) = fromIntegral fd
 fromNotify :: Pq.Notify -> Pqi.Notify
 fromNotify notification =
   Pqi.Notify
-    { Pqi.relname = Pq.notifyRelname notification,
-      Pqi.bePid = fromIntegral (Pq.notifyBePid notification),
-      Pqi.extra = Pq.notifyExtra notification
+    { Pqi.notifyRelname = Pq.notifyRelname notification,
+      Pqi.notifyBePid = fromIntegral (Pq.notifyBePid notification),
+      Pqi.notifyExtra = Pq.notifyExtra notification
     }
 
 toFormat :: Pqi.Format -> Pq.Format
