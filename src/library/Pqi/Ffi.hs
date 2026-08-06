@@ -26,7 +26,8 @@ adapter =
       Pqi.connectdb = \conninfo -> mkConnection <$> Pq.connectdb conninfo,
       Pqi.connectStart = \conninfo -> mkConnection <$> Pq.connectStart conninfo,
       Pqi.newNullConnection = mkConnection <$> Pq.newNullConnection,
-      Pqi.unescapeBytea = \input -> Pq.unescapeBytea input
+      Pqi.unescapeBytea = \input -> Pq.unescapeBytea input,
+      Pqi.resStatus = \execStatus -> Pq.resStatus (toExecStatus execStatus)
     }
 
 -- | Build a 'Pqi.Connection' whose fields close over the given
@@ -217,6 +218,21 @@ fromExecStatus = \case
   Pq.SingleTuple -> Pqi.SingleTuple
   Pq.PipelineSync -> Pqi.PipelineSync
   Pq.PipelineAbort -> Pqi.PipelineAbort
+
+toExecStatus :: Pqi.ExecStatus -> Pq.ExecStatus
+toExecStatus = \case
+  Pqi.EmptyQuery -> Pq.EmptyQuery
+  Pqi.CommandOk -> Pq.CommandOk
+  Pqi.TuplesOk -> Pq.TuplesOk
+  Pqi.CopyOut -> Pq.CopyOut
+  Pqi.CopyIn -> Pq.CopyIn
+  Pqi.CopyBoth -> Pq.CopyBoth
+  Pqi.BadResponse -> Pq.BadResponse
+  Pqi.NonfatalError -> Pq.NonfatalError
+  Pqi.FatalError -> Pq.FatalError
+  Pqi.SingleTuple -> Pq.SingleTuple
+  Pqi.PipelineSync -> Pq.PipelineSync
+  Pqi.PipelineAbort -> Pq.PipelineAbort
 
 fromConnStatus :: Pq.ConnStatus -> Pqi.ConnStatus
 fromConnStatus = \case
