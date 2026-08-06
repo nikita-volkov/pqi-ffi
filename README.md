@@ -17,4 +17,4 @@ This adapter is the **fidelity reference** for the `pqi` family: it is the
 oracle against which all other adapters are tested. The
 [`pqi-conformance`](https://github.com/nikita-volkov/pqi-conformance) suite
 runs every operation on both the candidate adapter and this one, asserts
-byte-identical output, and thereby defines what "correct" means for the family.
+identical output, and thereby defines what "correct" means for the family.
